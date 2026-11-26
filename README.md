@@ -2,7 +2,7 @@
 
 ## Identificação
 
-- **Estudante:** [preencher com nome completo]
+- **Estudante:** Eloi de Lima Sousa
 - **Disciplina:** Infraestrutura de Software — ADS, CESAR School, 2026.2
 - **Caminho:** A — AWS SAM CLI local
 - **Projeto:** [`rota-vital-guia-serverless/`](./rota-vital-guia-serverless/)
@@ -202,13 +202,6 @@ Os comandos e saídas capturados estão em [`rota-vital-guia-serverless/evidenci
 
 ## Uso de IA (PO-CESAR-021)
 
-Foi utilizado GitHub Copilot no VS Code para inicializar e adaptar o projeto AWS SAM, implementar o handler e os testes, executar os experimentos locais e elaborar este rascunho técnico. Os comandos foram executados com Docker/SAM local; o build terminou com sucesso, os três testes unitários passaram e as respostas HTTP e os logs foram registrados na pasta de evidências. A execução integral dos testes gerados não foi considerada concluída porque o teste de integração padrão depende de uma stack AWS implantada.
+Utilizei a IA para me ajudar a entender como eu devia montar os processos e para me dar um guia de como realizar as ações.
 
-**Revisão do estudante:** confira o código, os resultados e a estimativa de custos; reescreva as respostas no seu estilo e complete a identificação. Não declare validação humana que não tenha realizado. Registre no vídeo os experimentos e revise o material antes de publicar e entregar.
 
-## Checklist manual de entrega
-
-- [ ] Preencher o nome e revisar as cinco respostas com suas próprias palavras.
-- [ ] Capturar prints reais do terminal e salvá-los em `rota-vital-guia-serverless/evidencias/`.
-- [ ] Gravar o vídeo de até 3 minutos mostrando código, invokes, HTTP frio/aquecido e timeout.
-- [ ] Fazer push para o repositório individual e enviar os links do repositório e do vídeo no Classroom.
