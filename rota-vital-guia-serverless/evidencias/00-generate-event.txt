@@ -1,0 +1,8 @@
+COMMAND (Git Bash): sam local generate-event apigateway aws-proxy --method POST --path guias > events/pedido.json
+COMMAND (Git Bash): python events/prepare_event.py
+
+SAM generate-event output was redirected to events/pedido.json; prepare_event.py set the exact request body as Base64 UTF-8.
+Decoded body: {"requisicaoId":"R-001","hospital":"H-Recife","bolsas":["O-NEG-0142"]}
+isBase64Encoded: True
+Validation: decoded body is valid JSON with the exact key requisicaoId.
+Exit code: 0

@@ -1,0 +1,15 @@
+COMMAND: sam local invoke -e events/pedido.json (final generated event smoke test)
+
+No current session found, using default AWS::AccountId
+Invoking app.lambda_handler (python3.12)
+Local image is up-to-date
+Using local image: public.ecr.aws/lambda/python:3.12-rapid-x86_64.
+System.Management.Automation.RemoteException
+Mounting C:\Users\Eloi\Desktop\atv1\atividade-individual-1-serverless\rota-vital-guia-serverless\.aws-sam\build\HelloWorldFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: dafa9c5d335586e1c6ff99c3d4294f7d53de640707bf84fd3a6798e1800452c4
+START RequestId: 0a1c51fd-07f1-4b79-a72b-d666bbcf73a4 Version: $LATEST
+END RequestId: 0a1c51fd-07f1-4b79-a72b-d666bbcf73a4
+REPORT RequestId: 0a1c51fd-07f1-4b79-a72b-d666bbcf73a4	Init Duration: 0.05 ms	Duration: 48.21 ms	Billed Duration: 49 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+System.Management.Automation.RemoteException
+{"statusCode": 201, "body": "{\"guia\": \"G-R-001\", \"hospital\": \"H-Recife\", \"bolsas\": [\"O-NEG-0142\"], \"invocacaoNesteAmbiente\": 1}"}
+Exit code: 0

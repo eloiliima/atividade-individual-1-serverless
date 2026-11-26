@@ -1,0 +1,51 @@
+COMMAND: sam local start-api --port 3000 --warm-containers LAZY
+
+SERVER_READY: true
+
+=== CHAMADA 1 (WARM LAZY) ===
+COMMAND: curl.exe -s -i -X POST http://127.0.0.1:3000/guias -H "Content-Type: application/json" --data-binary @events/pedido-http.json
+curl exit code: 0
+HTTP/1.1 201 CREATED
+Server: Werkzeug/3.1.9 Python/3.13.16
+Date: Thu, 26 Nov 2026 16:22:04 GMT
+Content-Type: application/json
+Content-Length: 87
+Connection: close
+
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 1}
+
+=== CHAMADA 2 (WARM LAZY) ===
+COMMAND: curl.exe -s -i -X POST http://127.0.0.1:3000/guias -H "Content-Type: application/json" --data-binary @events/pedido-http.json
+curl exit code: 0
+HTTP/1.1 201 CREATED
+Server: Werkzeug/3.1.9 Python/3.13.16
+Date: Thu, 26 Nov 2026 16:22:05 GMT
+Content-Type: application/json
+Content-Length: 87
+Connection: close
+
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 2}
+
+=== CHAMADA 3 (WARM LAZY) ===
+COMMAND: curl.exe -s -i -X POST http://127.0.0.1:3000/guias -H "Content-Type: application/json" --data-binary @events/pedido-http.json
+curl exit code: 0
+HTTP/1.1 201 CREATED
+Server: Werkzeug/3.1.9 Python/3.13.16
+Date: Thu, 26 Nov 2026 16:22:06 GMT
+Content-Type: application/json
+Content-Length: 87
+Connection: close
+
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 3}
+
+=== CHAMADA INVALIDA (400) ===
+COMMAND: curl.exe -s -i -X POST http://127.0.0.1:3000/guias -H "Content-Type: application/json" --data-binary @events/pedido-invalido.json
+curl exit code: 0
+HTTP/1.1 400 BAD REQUEST
+Server: Werkzeug/3.1.9 Python/3.13.16
+Date: Thu, 26 Nov 2026 16:22:07 GMT
+Content-Type: application/json
+Content-Length: 41
+Connection: close
+
+{"erro": "requisicaoId obrigat\u00f3rio"}

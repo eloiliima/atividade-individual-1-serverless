@@ -1,0 +1,82 @@
+COMMAND: sam local start-api --port 3000
+
+SERVER_READY: true
+
+=== CHAMADA 1 (SEM WARM) ===
+COMMAND: curl.exe -s -i -X POST http://127.0.0.1:3000/guias -H "Content-Type: application/json" --data-binary @events/pedido-http.json
+curl exit code: 0
+HTTP/1.1 201 CREATED
+Server: Werkzeug/3.1.9 Python/3.13.16
+Date: Thu, 26 Nov 2026 16:21:35 GMT
+Content-Type: application/json
+Content-Length: 87
+Connection: close
+
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 1}
+
+=== CHAMADA 2 (SEM WARM) ===
+COMMAND: curl.exe -s -i -X POST http://127.0.0.1:3000/guias -H "Content-Type: application/json" --data-binary @events/pedido-http.json
+curl exit code: 0
+HTTP/1.1 201 CREATED
+Server: Werkzeug/3.1.9 Python/3.13.16
+Date: Thu, 26 Nov 2026 16:21:37 GMT
+Content-Type: application/json
+Content-Length: 87
+Connection: close
+
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 1}
+
+=== CHAMADA 3 (SEM WARM) ===
+COMMAND: curl.exe -s -i -X POST http://127.0.0.1:3000/guias -H "Content-Type: application/json" --data-binary @events/pedido-http.json
+curl exit code: 0
+HTTP/1.1 201 CREATED
+Server: Werkzeug/3.1.9 Python/3.13.16
+Date: Thu, 26 Nov 2026 16:21:39 GMT
+Content-Type: application/json
+Content-Length: 87
+Connection: close
+
+{"guia": "G-R-002", "hospital": "H-Caruaru", "bolsas": [], "invocacaoNesteAmbiente": 1}
+
+=== SERVER LOG ===
+No current session found, using default AWS::AccountId
+Mounting HelloWorldFunction at http://127.0.0.1:3000/guias [POST]
+You can now browse to the above endpoints to invoke your functions. You do not need to restart/reload SAM CLI while working on your functions, changes will be reflected instantly/automatically. If you used sam build before running local commands, you will need to re-run sam build for the changes to be picked up. You only need to restart SAM CLI if you update your AWS SAM template
+2026-11-26 13:21:32 [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:3000
+2026-11-26 13:21:32 [33mPress CTRL+C to quit[0m
+Invoking app.lambda_handler (python3.12)
+Local image is up-to-date
+Using local image: public.ecr.aws/lambda/python:3.12-rapid-x86_64.
+
+Mounting C:\Users\Eloi\Desktop\atv1\atividade-individual-1-serverless\rota-vital-guia-serverless\.aws-sam\build\HelloWorldFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: 77a0535b59041bfcb4be61ad7852c0ec480719e01f756e0fec13d8164f0a490a
+START RequestId: 448b0a30-e760-482b-acdd-409ca235bb7f Version: $LATEST
+END RequestId: 448b0a30-e760-482b-acdd-409ca235bb7f
+REPORT RequestId: 448b0a30-e760-482b-acdd-409ca235bb7f	Init Duration: 0.05 ms	Duration: 61.62 ms	Billed Duration: 62 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+
+No Content-Type given. Defaulting to 'application/json'.
+2026-11-26 13:21:35 127.0.0.1 - - [26/Nov/2026 13:21:35] "[35m[1mPOST /guias HTTP/1.1[0m" 201 -
+Invoking app.lambda_handler (python3.12)
+Using local image: public.ecr.aws/lambda/python:3.12-rapid-x86_64.
+
+Mounting C:\Users\Eloi\Desktop\atv1\atividade-individual-1-serverless\rota-vital-guia-serverless\.aws-sam\build\HelloWorldFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: 5f2b86e11cfa479f993b79fb0909332103fba1fa57d5e56be81abf4ceb387fc8
+START RequestId: 0a55710b-b911-42ff-bbd1-f01ccf074558 Version: $LATEST
+END RequestId: 0a55710b-b911-42ff-bbd1-f01ccf074558
+REPORT RequestId: 0a55710b-b911-42ff-bbd1-f01ccf074558	Init Duration: 0.06 ms	Duration: 50.54 ms	Billed Duration: 51 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+
+No Content-Type given. Defaulting to 'application/json'.
+2026-11-26 13:21:37 127.0.0.1 - - [26/Nov/2026 13:21:37] "[35m[1mPOST /guias HTTP/1.1[0m" 201 -
+Invoking app.lambda_handler (python3.12)
+Using local image: public.ecr.aws/lambda/python:3.12-rapid-x86_64.
+
+Mounting C:\Users\Eloi\Desktop\atv1\atividade-individual-1-serverless\rota-vital-guia-serverless\.aws-sam\build\HelloWorldFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: e26748833b281c6c607cccfcba4d904b6c9b1339d582ac489162c85d2b81c13e
+START RequestId: c20cfe09-e63e-43e0-9019-87dbae4499ca Version: $LATEST
+END RequestId: c20cfe09-e63e-43e0-9019-87dbae4499ca
+REPORT RequestId: c20cfe09-e63e-43e0-9019-87dbae4499ca	Init Duration: 0.03 ms	Duration: 48.67 ms	Billed Duration: 49 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+
+No Content-Type given. Defaulting to 'application/json'.
+2026-11-26 13:21:39 127.0.0.1 - - [26/Nov/2026 13:21:39] "[35m[1mPOST /guias HTTP/1.1[0m" 201 -
+

@@ -1,0 +1,74 @@
+COMMAND: sam local invoke -e events/pedido.json
+
+=== INVOCACAO 1 ===
+Tempo total medido: 94,681 s (94680 ms)
+Exit code: 0
+No current session found, using default AWS::AccountId
+Invoking app.lambda_handler (python3.12)
+Local image was not found.
+Removing rapid images for repo public.ecr.aws/sam/emulation-python3.12
+Building image..........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+System.Management.Automation.RemoteException
+Using local image: public.ecr.aws/lambda/python:3.12-rapid-x86_64.
+System.Management.Automation.RemoteException
+Mounting C:\Users\Eloi\Desktop\atv1\atividade-individual-1-serverless\rota-vital-guia-serverless\.aws-sam\build\HelloWorldFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: 39ecc4e0bb23dc54ef5b19768838ee2884e9ea4e43cd9ee2a46fa483dfbb4d2d
+START RequestId: 3722043f-7601-4a15-907d-a07529b13364 Version: $LATEST
+[ERROR] JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+System.Management.Automation.RemoteException
+Traceback (most recent call last):
+System.Management.Automation.RemoteException
+  File "/var/task/app.py", line 15, in lambda_handler
+System.Management.Automation.RemoteException
+    pedido = json.loads(body)
+System.Management.Automation.RemoteException
+  File "/var/lang/lib/python3.12/json/__init__.py", line 346, in loads
+System.Management.Automation.RemoteException
+    return _default_decoder.decode(s)
+System.Management.Automation.RemoteException
+  File "/var/lang/lib/python3.12/json/decoder.py", line 338, in decode
+System.Management.Automation.RemoteException
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+System.Management.Automation.RemoteException
+  File "/var/lang/lib/python3.12/json/decoder.py", line 354, in raw_decode
+System.Management.Automation.RemoteException
+    obj, end = self.scan_once(s, idx)
+END RequestId: 3722043f-7601-4a15-907d-a07529b13364
+REPORT RequestId: 3722043f-7601-4a15-907d-a07529b13364	Init Duration: 0.06 ms	Duration: 65.20 ms	Billed Duration: 66 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+System.Management.Automation.RemoteException
+{"errorMessage": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "errorType": "JSONDecodeError", "requestId": "3722043f-7601-4a15-907d-a07529b13364", "stackTrace": ["  File \"/var/task/app.py\", line 15, in lambda_handler\n    pedido = json.loads(body)\n", "  File \"/var/lang/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n", "  File \"/var/lang/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n", "  File \"/var/lang/lib/python3.12/json/decoder.py\", line 354, in raw_decode\n    obj, end = self.scan_once(s, idx)\n"]}
+
+=== INVOCACAO 2 ===
+Tempo total medido: 7,883 s (7883 ms)
+Exit code: 0
+No current session found, using default AWS::AccountId
+Invoking app.lambda_handler (python3.12)
+Local image is up-to-date
+Using local image: public.ecr.aws/lambda/python:3.12-rapid-x86_64.
+System.Management.Automation.RemoteException
+Mounting C:\Users\Eloi\Desktop\atv1\atividade-individual-1-serverless\rota-vital-guia-serverless\.aws-sam\build\HelloWorldFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: e35b30c084d198c2ea11d5caa5ed6e6e7bba98c4211836bd8c576eb150fe6e40
+START RequestId: d2fd0251-ae72-48b1-ac6c-b8ee0ed09795 Version: $LATEST
+[ERROR] JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+System.Management.Automation.RemoteException
+Traceback (most recent call last):
+System.Management.Automation.RemoteException
+  File "/var/task/app.py", line 15, in lambda_handler
+System.Management.Automation.RemoteException
+    pedido = json.loads(body)
+System.Management.Automation.RemoteException
+  File "/var/lang/lib/python3.12/json/__init__.py", line 346, in loads
+System.Management.Automation.RemoteException
+    return _default_decoder.decode(s)
+System.Management.Automation.RemoteException
+  File "/var/lang/lib/python3.12/json/decoder.py", line 338, in decode
+System.Management.Automation.RemoteException
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+System.Management.Automation.RemoteException
+  File "/var/lang/lib/python3.12/json/decoder.py", line 354, in raw_decode
+System.Management.Automation.RemoteException
+    obj, end = self.scan_once(s, idx)
+END RequestId: d2fd0251-ae72-48b1-ac6c-b8ee0ed09795
+REPORT RequestId: d2fd0251-ae72-48b1-ac6c-b8ee0ed09795	Init Duration: 0.03 ms	Duration: 74.17 ms	Billed Duration: 75 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+System.Management.Automation.RemoteException
+{"errorMessage": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "errorType": "JSONDecodeError", "requestId": "d2fd0251-ae72-48b1-ac6c-b8ee0ed09795", "stackTrace": ["  File \"/var/task/app.py\", line 15, in lambda_handler\n    pedido = json.loads(body)\n", "  File \"/var/lang/lib/python3.12/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n", "  File \"/var/lang/lib/python3.12/json/decoder.py\", line 338, in decode\n    obj, end = self.raw_decode(s, idx=_w(s, 0).end())\n", "  File \"/var/lang/lib/python3.12/json/decoder.py\", line 354, in raw_decode\n    obj, end = self.scan_once(s, idx)\n"]}

@@ -1,0 +1,16 @@
+PRE-REQUISITOS, INSTALACAO E INIT
+
+COMMAND: winget install --id Amazon.SAM-CLI --exact --accept-package-agreements --accept-source-agreements --silent
+OUTPUT: Instalado com êxito (AWS SAM CLI 1.174.1).
+Python 3.12.10 já estava instalado; não foi reinstalado.
+
+COMMAND: sam init --runtime python3.12 --name rota-vital-guia-serverless --dependency-manager pip --app-template hello-world --package-type Zip --no-interactive
+OUTPUT: Cloning from https://github.com/aws/aws-sam-cli-app-templates (process may take a moment)
+Exit code: 0
+
+GIT BASH PREREQUISITE CHECKS:
+SAM CLI, version 1.174.1
+Docker version 29.9.3, build 5457199
+Docker-daemon-active
+Python 3.12.10
+Exit code: 0

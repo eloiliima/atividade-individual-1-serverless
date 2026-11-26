@@ -1,0 +1,15 @@
+COMMAND: sam local start-api --port 3000 --warm-containers LAZY
+Template: Globals.Function.Timeout: 10
+SERVER_READY: true
+
+COMMAND: curl.exe -s -i -X POST http://127.0.0.1:3000/guias -H "Content-Type: application/json" --data-binary @events/pedido-demorar.json
+Tempo HTTP medido: 8,536 s (8535 ms)
+curl exit code: 0
+HTTP/1.1 201 CREATED
+Server: Werkzeug/3.1.9 Python/3.13.16
+Date: Thu, 26 Nov 2026 16:22:50 GMT
+Content-Type: application/json
+Content-Length: 80
+Connection: close
+
+{"guia": "G-R-003", "hospital": null, "bolsas": [], "invocacaoNesteAmbiente": 1}

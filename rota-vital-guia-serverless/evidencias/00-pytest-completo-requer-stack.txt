@@ -1,0 +1,22 @@
+COMMAND: python -m pytest -q
+
+E...                                                                     [100%]
+=================================== ERRORS ====================================
+______________ ERROR at setup of TestApiGateway.test_api_gateway ______________
+
+self = <tests.integration.test_api_gateway.TestApiGateway object at 0x0000016C3DC1B020>
+
+    @pytest.fixture()
+    def api_gateway_url(self):
+        """ Get the API Gateway URL from Cloudformation Stack outputs """
+        stack_name = os.environ.get("AWS_SAM_STACK_NAME")
+    
+        if stack_name is None:
+>           raise ValueError('Please set the AWS_SAM_STACK_NAME environment variable to the name of your stack')
+E           ValueError: Please set the AWS_SAM_STACK_NAME environment variable to the name of your stack
+
+tests\integration\test_api_gateway.py:20: ValueError
+=========================== short test summary info ===========================
+ERROR tests/integration/test_api_gateway.py::TestApiGateway::test_api_gateway
+3 passed, 1 error in 0.61s
+Exit code: 1

@@ -1,0 +1,4 @@
+COMMAND: sam validate --lint
+
+C:\Users\Eloi\Desktop\atv1\atividade-individual-1-serverless\rota-vital-guia-serverless\template.yaml is a valid SAM Template
+Exit code: 0

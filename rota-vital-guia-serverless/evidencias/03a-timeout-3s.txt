@@ -1,0 +1,11 @@
+COMMAND: curl.exe -s -i -X POST http://127.0.0.1:3000/guias -H "Content-Type: application/json" --data-binary @events/pedido-demorar.json
+EXPECTED: timeout with Globals.Function.Timeout: 3
+curl exit code: 0
+HTTP/1.1 502 BAD GATEWAY
+Server: Werkzeug/3.1.9 Python/3.13.16
+Date: Thu, 26 Nov 2026 16:22:11 GMT
+Content-Type: application/json
+Content-Length: 36
+Connection: close
+
+{"message":"Internal server error"}

@@ -1,0 +1,33 @@
+COMMAND: sam local invoke -e events/pedido.json
+
+=== INVOCACAO 1 (EVENTO VALIDADO) ===
+Tempo total medido: 8,598 s (8597 ms)
+Exit code: 0
+No current session found, using default AWS::AccountId
+Invoking app.lambda_handler (python3.12)
+Local image is up-to-date
+Using local image: public.ecr.aws/lambda/python:3.12-rapid-x86_64.
+System.Management.Automation.RemoteException
+Mounting C:\Users\Eloi\Desktop\atv1\atividade-individual-1-serverless\rota-vital-guia-serverless\.aws-sam\build\HelloWorldFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: 85c21ffd5c3c1bded864f0b561f39586eb0b65775f296a280767f4fecac03680
+START RequestId: 7290486a-2e50-45fe-b301-34eb057d64d3 Version: $LATEST
+END RequestId: 7290486a-2e50-45fe-b301-34eb057d64d3
+REPORT RequestId: 7290486a-2e50-45fe-b301-34eb057d64d3	Init Duration: 0.06 ms	Duration: 267.20 ms	Billed Duration: 268 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+System.Management.Automation.RemoteException
+{"statusCode": 201, "body": "{\"guia\": \"G-R-001\", \"hospital\": \"H-Recife\", \"bolsas\": [\"O-NEG-0142\"], \"invocacaoNesteAmbiente\": 1}"}
+
+=== INVOCACAO 2 (EVENTO VALIDADO) ===
+Tempo total medido: 7,401 s (7400 ms)
+Exit code: 0
+No current session found, using default AWS::AccountId
+Invoking app.lambda_handler (python3.12)
+Local image is up-to-date
+Using local image: public.ecr.aws/lambda/python:3.12-rapid-x86_64.
+System.Management.Automation.RemoteException
+Mounting C:\Users\Eloi\Desktop\atv1\atividade-individual-1-serverless\rota-vital-guia-serverless\.aws-sam\build\HelloWorldFunction as /var/task:ro,delegated, inside runtime container
+SAM_CONTAINER_ID: 067e76e23ac07704fdc6c36b4d1ce84687059e03f8d6908f0be375b84e416d85
+START RequestId: 8bafe736-5d68-40eb-adba-e541748613d0 Version: $LATEST
+END RequestId: 8bafe736-5d68-40eb-adba-e541748613d0
+REPORT RequestId: 8bafe736-5d68-40eb-adba-e541748613d0	Init Duration: 0.06 ms	Duration: 66.90 ms	Billed Duration: 67 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+System.Management.Automation.RemoteException
+{"statusCode": 201, "body": "{\"guia\": \"G-R-001\", \"hospital\": \"H-Recife\", \"bolsas\": [\"O-NEG-0142\"], \"invocacaoNesteAmbiente\": 1}"}

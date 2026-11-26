@@ -1,0 +1,12 @@
+SERVER LOG EXCERPT: sam local start-api --port 3000 --warm-containers LAZY
+REPORT RequestId: 0ac70e30-b7c5-40ce-a28a-f6ca3b93b7bd	Init Duration: 0.04 ms	Duration: 54.54 ms	Billed Duration: 55 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+2026-11-26 13:22:04 127.0.0.1 - - [26/Nov/2026 13:22:04] "[35m[1mPOST /guias HTTP/1.1[0m" 201 -
+REPORT RequestId: 1009f2e8-fdc7-43d8-b071-3235c70f87d3	Duration: 1.88 ms	Billed Duration: 2 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+2026-11-26 13:22:05 127.0.0.1 - - [26/Nov/2026 13:22:05] "[35m[1mPOST /guias HTTP/1.1[0m" 201 -
+REPORT RequestId: 49acdf89-194d-4313-b94e-9e640449f522	Duration: 1.63 ms	Billed Duration: 2 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+2026-11-26 13:22:06 127.0.0.1 - - [26/Nov/2026 13:22:06] "[35m[1mPOST /guias HTTP/1.1[0m" 201 -
+REPORT RequestId: 7614e572-6468-4818-9ff5-14bb52435ae5	Duration: 1.37 ms	Billed Duration: 2 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+2026-11-26 13:22:07 127.0.0.1 - - [26/Nov/2026 13:22:07] "[31m[1mPOST /guias HTTP/1.1[0m" 400 -
+26 Nov 2026 16:22:11,424 [ERROR] (rapid) Invoke failed error=errResetReceived InvokeID=5bcb310a-944a-451b-8ceb-7fcef0de1c04
+REPORT RequestId: 5bcb310a-944a-451b-8ceb-7fcef0de1c04	Duration: 3000.00 ms	Billed Duration: 3000 ms	Memory Size: 128 MB	Max Memory Used: 128 MB	
+2026-11-26 13:22:11 127.0.0.1 - - [26/Nov/2026 13:22:11] "[35m[1mPOST /guias HTTP/1.1[0m" 502 -
