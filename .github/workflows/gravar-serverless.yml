@@ -2,7 +2,6 @@ name: Gravação dos testes Serverless
 on:
   push:
     branches: [gravacao-testes-serverless]
-    paths: [.github/workflows/gravar-serverless.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,10 +52,11 @@ jobs:
             server=
           }
           call_api() {
-            echo "+ POST /guias  $1"
+            echo "+ curl -X POST http://127.0.0.1:3000/guias -d '$1'"
             status=$(curl -sS --max-time 20 -o "$RUNNER_TEMP/body.json" -w '%{http_code}' -H 'Content-Type: application/json' -d "$1" http://127.0.0.1:3000/guias)
             echo "HTTP $status"
-            jq -c . "$RUNNER_TEMP/body.json"
+            cat "$RUNNER_TEMP/body.json"
+            echo
             test "$status" = "$2"
             if [[ -n ${3:-} ]]; then
               jq -e --argjson count "$3" '.invocacaoNesteAmbiente == $count' "$RUNNER_TEMP/body.json" >/dev/null
