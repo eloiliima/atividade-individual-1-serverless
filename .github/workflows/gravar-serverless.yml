@@ -1,0 +1,129 @@
+name: Gravação dos testes Serverless
+on:
+  push:
+    branches: [gravacao-testes-serverless]
+    paths: [.github/workflows/gravar-serverless.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gravar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: aws-actions/setup-sam@v2
+        with:
+          use-installer: true
+      - name: Preparar o ambiente de gravação
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xterm x11-utils ffmpeg fonts-dejavu-core
+          docker pull public.ecr.aws/lambda/python:3.12-rapid-x86_64
+      - name: Executar e gravar os testes
+        working-directory: rota-vital-guia-serverless
+        env:
+          DISPLAY: ':97'
+          SAM_CLI_TELEMETRY: '0'
+        run: |
+          cat > "$RUNNER_TEMP/demo.sh" <<'BASH'
+          set -Eeuo pipefail
+          trap 'rc=$?; if [[ -n ${server:-} ]]; then kill "$server" 2>/dev/null || true; fi; echo "$rc" > "$RUNNER_TEMP/demo.exit"' EXIT
+          chapter() {
+            printf '\033[2J\033[H AWS SAM • ROTA VITAL\n GitHub Actions • execução ao vivo\n\n %s\n\n' "$1"
+          }
+          start_api() {
+            echo "+ sam local start-api $*"
+            sam local start-api --port 3000 --skip-pull-image "$@" > "$RUNNER_TEMP/api.log" 2>&1 &
+            server=$!
+            for i in {1..30}; do
+              if curl -s --max-time 1 -o /dev/null http://127.0.0.1:3000/; then return; fi
+              kill -0 "$server"
+              sleep 1
+            done
+            cat "$RUNNER_TEMP/api.log"
+            return 1
+          }
+          stop_api() {
+            kill "$server"
+            wait "$server" || true
+            server=
+          }
+          call_api() {
+            echo "+ POST /guias  $1"
+            status=$(curl -sS --max-time 20 -o "$RUNNER_TEMP/body.json" -w '%{http_code}' -H 'Content-Type: application/json' -d "$1" http://127.0.0.1:3000/guias)
+            echo "HTTP $status"
+            jq -c . "$RUNNER_TEMP/body.json"
+            test "$status" = "$2"
+            if [[ -n ${3:-} ]]; then
+              jq -e --argjson count "$3" '.invocacaoNesteAmbiente == $count' "$RUNNER_TEMP/body.json" >/dev/null
+            fi
+          }
+          chapter '1 / 5   Duas invocações do evento R-001'
+          echo '+ sam build'
+          sam build > "$RUNNER_TEMP/build.log" 2>&1 || { cat "$RUNNER_TEMP/build.log"; exit 1; }
+          tail -8 "$RUNNER_TEMP/build.log"
+          for i in 1 2; do
+            echo "+ sam local invoke -e events/pedido.json   [chamada $i]"
+            time sam local invoke --skip-pull-image -e events/pedido.json > "$RUNNER_TEMP/invoke.json"
+            jq -ce 'select(.statusCode == 201) | {statusCode, body: (.body | fromjson)}' "$RUNNER_TEMP/invoke.json"
+          done
+          sleep 8
+          chapter '2 / 5   HTTP sem reaproveitamento'
+          start_api
+          payload='{"requisicaoId":"R-002","hospital":"H-Caruaru"}'
+          for i in 1 2 3; do call_api "$payload" 201 1; done
+          sleep 7
+          stop_api
+          chapter '3 / 5   HTTP com warm containers LAZY'
+          start_api --warm-containers LAZY
+          for i in 1 2 3; do call_api "$payload" 201 "$i"; done
+          sleep 7
+          stop_api
+          chapter '4 / 5   Timeout de 3 s com uma execução de 5 s'
+          sed 's/^    Timeout: 10$/    Timeout: 3/' .aws-sam/build/template.yaml > .aws-sam/build/template-timeout-3.yaml
+          grep 'Timeout:' .aws-sam/build/template-timeout-3.yaml
+          start_api -t .aws-sam/build/template-timeout-3.yaml
+          slow='{"requisicaoId":"R-003","demorar":true}'
+          call_api "$slow" 502
+          tail -14 "$RUNNER_TEMP/api.log"
+          sleep 8
+          stop_api
+          chapter '5 / 5   Nova chamada com Timeout de 10 s'
+          grep 'Timeout:' .aws-sam/build/template.yaml
+          start_api -t .aws-sam/build/template.yaml
+          call_api "$slow" 201 1
+          tail -10 "$RUNNER_TEMP/api.log"
+          sleep 9
+          stop_api
+          BASH
+          Xvfb "$DISPLAY" -screen 0 1280x720x24 -nolisten tcp &
+          for i in {1..15}; do
+            if xdpyinfo >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          xdpyinfo >/dev/null
+          export RUNNER_TEMP
+          ffmpeg -hide_banner -loglevel warning -f x11grab -framerate 15 -video_size 1280x720 -i "$DISPLAY" -t 175 -c:v libx264 -preset ultrafast -crf 19 -threads 2 -pix_fmt yuv420p -movflags +faststart "$RUNNER_TEMP/testes-serverless.mp4" &
+          recorder=$!
+          xterm -fa 'DejaVu Sans Mono' -fs 15 -bg '#101820' -fg '#F1F5F9' -geometry 103x27+6+4 -hold -e bash -c 'bash "$RUNNER_TEMP/demo.sh" 2>&1 | tee "$RUNNER_TEMP/testes-serverless.log"' &
+          for i in {1..172}; do
+            if test -f "$RUNNER_TEMP/demo.exit"; then break; fi
+            sleep 1
+          done
+          sleep 2
+          kill -INT "$recorder" 2>/dev/null || true
+          wait "$recorder" || true
+          cat "$RUNNER_TEMP/testes-serverless.log"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "$RUNNER_TEMP/testes-serverless.mp4"
+          test "$(cat "$RUNNER_TEMP/demo.exit")" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: testes-serverless
+          path: |
+            ${{ runner.temp }}/testes-serverless.mp4
+            ${{ runner.temp }}/testes-serverless.log
