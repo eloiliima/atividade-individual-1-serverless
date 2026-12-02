@@ -9,6 +9,14 @@
 
 > Este README é um rascunho técnico. Revise as respostas com suas próprias palavras e complete sua identificação antes da entrega.
 
+## Vídeo dos testes
+
+[**Baixar o vídeo dos testes (`testes-serverless.mp4`)**](https://github.com/eloiliima/atividade-individual-1-serverless/actions/runs/46950222282/artifacts/15642573363)
+
+O ZIP contém a gravação de tela (1 min e 1 s) e o log da execução. O vídeo mostra duas invocações por evento, chamadas HTTP com e sem reaproveitamento do container e o teste de timeout. Com o limite de 3 segundos, a API retorna HTTP 502. Com o limite de 10 segundos, a mesma requisição retorna HTTP 201.
+
+[Ver execução no GitHub Actions](https://github.com/eloiliima/atividade-individual-1-serverless/actions/runs/46950222282)
+
 ## O que foi implementado
 
 A função Lambda recebe um evento API Gateway `POST /guias`, lê o JSON do `body` (inclusive quando codificado em Base64), exige a chave exata `requisicaoId` e retorna uma guia com status 201. O campo `invocacaoNesteAmbiente` demonstra o estado global do processo. O payload de teste com `demorar: true` espera cinco segundos.
