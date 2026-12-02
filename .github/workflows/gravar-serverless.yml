@@ -22,13 +22,16 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends xvfb xterm x11-utils ffmpeg fonts-dejavu-core
-          docker pull public.ecr.aws/lambda/python:3.12-rapid-x86_64
+          docker info --format '{{.ServerVersion}}'
       - name: Executar e gravar os testes
         working-directory: rota-vital-guia-serverless
         env:
           DISPLAY: ':97'
           SAM_CLI_TELEMETRY: '0'
         run: |
+          sam build
+          sam local invoke -e events/pedido.json > "$RUNNER_TEMP/preflight.json"
+          jq -e '.statusCode == 201' "$RUNNER_TEMP/preflight.json"
           cat > "$RUNNER_TEMP/demo.sh" <<'BASH'
           set -Eeuo pipefail
           trap 'rc=$?; if [[ -n ${server:-} ]]; then kill "$server" 2>/dev/null || true; fi; echo "$rc" > "$RUNNER_TEMP/demo.exit"' EXIT
@@ -85,7 +88,7 @@ jobs:
           sleep 7
           stop_api
           chapter '4 / 5   Timeout de 3 s com uma execução de 5 s'
-          sed 's/^    Timeout: 10$/    Timeout: 3/' .aws-sam/build/template.yaml > .aws-sam/build/template-timeout-3.yaml
+          sed 's/^\([[:space:]]*Timeout: \)10$/\13/' .aws-sam/build/template.yaml > .aws-sam/build/template-timeout-3.yaml
           grep 'Timeout:' .aws-sam/build/template-timeout-3.yaml
           start_api -t .aws-sam/build/template-timeout-3.yaml
           slow='{"requisicaoId":"R-003","demorar":true}'
