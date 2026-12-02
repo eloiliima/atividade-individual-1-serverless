@@ -1,3 +1,4 @@
+# Grava os testes do AWS SAM em uma tela virtual do runner.
 name: Gravação dos testes Serverless
 on:
   push:
